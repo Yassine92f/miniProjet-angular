@@ -1,0 +1,42 @@
+<div class="mt-4 bg-gray-100 p-6 rounded max-w-md">
+  <h2 class="text-xl font-bold mb-4">Ajouter une ville</h2>
+
+  <form [formGroup]="villeForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-3">
+    <label class="flex flex-col gap-1">
+      <span class="font-medium">Nom</span>
+      <input
+        type="text"
+        formControlName="nom"
+        class="border border-gray-300 rounded px-2 py-1"
+      />
+      @if (villeForm.controls.nom.invalid && villeForm.controls.nom.touched) {
+      <span class="text-red-600 text-sm">Le nom est obligatoire.</span>
+      }
+    </label>
+
+    <label class="flex flex-col gap-1">
+      <span class="font-medium">État</span>
+      <select formControlName="etat" class="border border-gray-300 rounded px-2 py-1">
+        <option value="eteint">éteint</option>
+        <option value="allume">allumé</option>
+      </select>
+    </label>
+
+    <label class="flex flex-col gap-1">
+      <span class="font-medium">Spécialité</span>
+      <input
+        type="text"
+        formControlName="specialite"
+        class="border border-gray-300 rounded px-2 py-1"
+      />
+    </label>
+
+    <button
+      type="submit"
+      [disabled]="villeForm.invalid"
+      class="mt-2 px-4 py-2 bg-green-600 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      Ajouter
+    </button>
+  </form>
+</div>

@@ -1,0 +1,40 @@
+<h2 class="text-xl font-semibold">Races</h2>
+
+@if (selectedIndex === null) {
+<div class="flex items-center gap-3 mt-3">
+    <a routerLink="/ajouter" class="px-4 py-2 bg-green-600 text-white rounded">
+        + Ajouter une ville
+    </a>
+
+    <input #search type="text" (input)="onSearch(search.value)" placeholder="Rechercher une ville..."
+        class="border border-gray-300 rounded px-3 py-2 flex-1" />
+</div>
+
+<div class="mt-4 bg-gray-100 p-4 rounded">
+    <ul class="space-y-2">
+        @for (ville of villes() ; track ville.id; let i = $index) {
+        <li class="flex items-center gap-3">
+            <span [ngClass]="{
+          'bg-green-600': ville.etat === 'allume',
+          'bg-gray-400': ville.etat === 'eteint'
+        }" class="font-medium w-32 text-white px-2 py-1 rounded text-center">
+                {{ ville.nom }}
+            </span>
+            <button (click)="onSwitch(i)" class="px-3 py-1 bg-blue-600 text-white rounded">
+                {{ ville.etat === 'allume' ? 'Éteindre' : 'Allumer' }}
+            </button>
+            <button (click)="onDetails(i)" class="px-3 py-1 bg-purple-600 text-white rounded">
+                Détails
+            </button>
+            <button (click)="onDelete(ville.nom)" class="px-3 py-1 bg-red-600 text-white rounded">
+                Supprimer
+            </button>
+        </li>
+        } @empty {
+        <li class="text-gray-500">Aucune ville.</li>
+        }
+    </ul>
+</div>
+} @else {
+<app-singlerace [ville]="villes()[selectedIndex]" (retour)="onRetour()" />
+}

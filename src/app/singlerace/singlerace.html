@@ -1,0 +1,16 @@
+<div class="mt-4 bg-white border border-gray-300 p-6 rounded shadow">
+  <h2 class="text-2xl font-bold mb-4">Détails de {{ ville.nom }}</h2>
+
+  <ul class="space-y-2">
+    <li><strong>Nom :</strong> {{ ville.nom }}</li>
+    <li><strong>État :</strong> {{ ville.etat }}</li>
+    <li><strong>Spécialité :</strong> {{ ville.specialite }}</li>
+  </ul>
+
+  <button
+    (click)="onRetour()"
+    class="mt-6 px-4 py-2 bg-gray-600 text-white rounded"
+  >
+    ← Retour à la liste
+  </button>
+</div>
